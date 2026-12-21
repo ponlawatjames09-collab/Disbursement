@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Prompt", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Thai", "Prompt", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-brand: #0f5132;
+  --color-brand-hover: #0a3c24;
+  --color-brand-subtle: #edf7f1;
+  --color-gold: #b4861e;
+  --color-gold-subtle: #fcf7eb;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-danger: #dc2626;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: #0f172a;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blinking red alert strictly for critical stock < 20% of initial quantity */
+@keyframes low-stock-blink {
+  0%, 100% {
+    color: #b91c1c;
+    opacity: 1;
+  }
+  50% {
+    color: #ef4444;
+    opacity: 0.42;
+  }
+}
+
+@keyframes low-stock-row-blink {
+  0%, 100% {
+    background-color: rgba(254, 226, 226, 0.72);
+  }
+  50% {
+    background-color: rgba(254, 242, 242, 0.25);
+  }
+}
+
+.animate-low-stock-text {
+  color: #dc2626;
+  animation: low-stock-blink 1.15s ease-in-out infinite;
+}
+
+.animate-low-stock-row {
+  animation: low-stock-row-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-low-stock-text,
+  .animate-low-stock-row {
+    animation: none;
+  }
+  .animate-low-stock-row {
+    background-color: rgba(254, 226, 226, 0.65);
+  }
+}
+
+/* Smooth print styles for official requisition slips */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-slip {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
