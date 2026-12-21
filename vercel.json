@@ -1,4 +1,11 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "package.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",

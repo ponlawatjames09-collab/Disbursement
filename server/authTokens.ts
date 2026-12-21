@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { UserRole } from '../src/types';
+import type { UserRole } from '../src/types.ts';
 
 export interface SessionPayload {
   username: string;

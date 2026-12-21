@@ -9,7 +9,7 @@ import type {
   StockItem,
   UserAccountStatus,
   UserRole,
-} from '../src/types';
+} from '../src/types.ts';
 
 export const DEFAULT_SPREADSHEET_ID = '1ApwdHGfQmwJ9hDrD9Pw7oY0dBRc-kRRMcx31gdKn9N8';
 

@@ -5,7 +5,7 @@ import {
   verifyPin,
   verifySessionToken,
   type SessionPayload,
-} from './authTokens';
+} from './authTokens.ts';
 import {
   appendLogServer,
   appendRowsServer,
@@ -18,8 +18,8 @@ import {
   getNowTime,
   getSpreadsheetId,
   updateRowServer,
-} from './sheetsBackend';
-import type { MaterialCategory, UserRole } from '../src/types';
+} from './sheetsBackend.ts';
+import type { MaterialCategory, UserRole } from '../src/types.ts';
 
 declare global {
   namespace Express {
